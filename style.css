@@ -1,0 +1,94 @@
+@import url('https://fonts.googleapis.com/css2?family=Caveat:wght@700&display=swap');
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body, html {
+    height: 100%;
+    width: 100%;
+    overflow: hidden;
+    /* Soft desk-like wood color */
+    background: radial-gradient(circle at center, #8d6e63, #5d4037);
+    font-family: 'Caveat', cursive;
+}
+
+.board {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.note {
+    position: absolute;
+    width: 300px;
+    height: auto;
+    min-height: 250px;
+    /* Basic paper color */
+    background-color: #fdfaf6;
+    /* Ruled lines pattern */
+    background-image: 
+        linear-gradient(transparent 95%, #e0e0e0 95%),
+        linear-gradient(90deg, transparent 15%, #ffccbc 15%, #ffccbc 16%, transparent 16%);
+    background-size: 100% 30px, 100% 100%;
+    background-position: 0 45px, 0 0;
+    
+    padding: 60px 20px 20px 60px; /* Space for the top rip and side margin line */
+    
+    /* Soft shadow to look like paper */
+    box-shadow: 2px 4px 10px rgba(0,0,0,0.3);
+    
+    display: flex;
+    justify-content: flex-start;
+    align-items: flex-start;
+    cursor: grab;
+    user-select: none;
+    transition: transform 0.2s cubic-bezier(0.175, 0.885, 0.32, 1.275), box-shadow 0.2s ease, filter 0.2s ease;
+}
+
+/* Ripped top edge */
+.note::before {
+    content: '';
+    position: absolute;
+    top: -10px;
+    left: 0;
+    width: 100%;
+    height: 20px;
+    background-image: radial-gradient(circle at 10px 0, transparent 10px, #fdfaf6 11px);
+    background-size: 20px 20px;
+    background-repeat: repeat-x;
+}
+
+.note.dragging {
+    cursor: grabbing;
+    /* Lifting shadow */
+    box-shadow: 15px 25px 35px rgba(0,0,0,0.5);
+    /* Make the paper look slightly translucent when lifted, like real paper against light */
+    filter: brightness(1.05);
+}
+
+.note p {
+    font-size: 4.5rem;
+    color: #1a237e; /* Dark blue ink color */
+    pointer-events: none;
+    line-height: 1; /* Align with ruled lines roughly */
+    margin-top: -10px; /* Tweak to sit on the line */
+    
+    clip-path: inset(0 100% 0 0); 
+}
+
+/* Added dynamically by JS when the note is conceptually focused/revealed */
+.note.animate-write p {
+    animation: writeText 1.5s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+@keyframes writeText {
+    0% {
+        clip-path: inset(0 100% 0 0);
+    }
+    100% {
+        clip-path: inset(0 -10% 0 0);
+    }
+}
